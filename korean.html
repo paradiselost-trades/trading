@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow" />
   <title>Beyond Birthday Archive — Off-Encora Bootlegs</title>
   
   <link rel="icon" type="image/png" href="snake-apple.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   
   <!-- Base & Reskin Styles (Matches Main Page Exactly) -->
   <link rel="stylesheet" href="style.css?v=8.0" />
@@ -23,14 +24,103 @@
       padding: 30px 15px !important;
     }
 
+    /* --- PASSCODE GATE --- */
+    #bb-gate {
+      position: fixed !important;
+      inset: 0 !important;
+      background: #040102 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 9999 !important;
+      padding: 15px !important;
+    }
+
+    .bb-gate-box {
+      background: #080204 !important;
+      border: 1px solid #ff0033 !important;
+      border-bottom: 3px solid #00d8ff !important;
+      box-shadow: 0 0 35px rgba(255, 0, 51, 0.4) !important;
+      border-radius: 8px !important;
+      padding: 32px 28px !important;
+      text-align: center !important;
+      max-width: 380px !important;
+      width: 100% !important;
+    }
+
+    .bb-gate-title {
+      color: #ff3344 !important;
+      font-family: 'Cinzel', serif !important;
+      font-size: 1.3rem !important;
+      letter-spacing: 2px !important;
+      margin: 8px 0 6px 0 !important;
+      text-shadow: 0 0 10px rgba(255, 0, 51, 0.7) !important;
+    }
+
+    .bb-gate-sub {
+      color: #00d8ff !important;
+      font-size: 0.78rem !important;
+      font-style: italic !important;
+      margin-bottom: 18px !important;
+    }
+
+    #bb-passcode-input {
+      width: 100% !important;
+      padding: 10px !important;
+      background: #040102 !important;
+      border: 1px solid #ff0033 !important;
+      color: #ffffff !important;
+      border-radius: 4px !important;
+      text-align: center !important;
+      font-family: monospace !important;
+      font-size: 0.95rem !important;
+      letter-spacing: 3px !important;
+      margin-bottom: 12px !important;
+      box-sizing: border-box !important;
+      outline: none !important;
+    }
+
+    #bb-passcode-input:focus {
+      border-color: #00d8ff !important;
+      box-shadow: 0 0 12px rgba(0, 216, 255, 0.4) !important;
+    }
+
+    .bb-unlock-btn {
+      width: 100% !important;
+      background: rgba(255, 0, 51, 0.18) !important;
+      border: 1px solid #ff0033 !important;
+      color: #ff3344 !important;
+      padding: 10px !important;
+      border-radius: 4px !important;
+      font-family: monospace !important;
+      font-weight: bold !important;
+      letter-spacing: 1.5px !important;
+      cursor: pointer !important;
+      transition: all 0.25s ease !important;
+    }
+
+    .bb-unlock-btn:hover {
+      background: #ff0033 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(255, 0, 51, 0.9) !important;
+    }
+
+    #bb-gate-error {
+      color: #ff3344 !important;
+      font-size: 0.75rem !important;
+      margin-top: 12px !important;
+      display: none !important;
+    }
+
+    /* --- PAGE LAYOUT --- */
     .bb-page-container {
-      max-width: 1000px !important;
+      max-width: 1250px !important;
       margin: 0 auto !important;
     }
 
     .bb-header {
       text-align: center !important;
-      margin-bottom: 30px !important;
+      margin-bottom: 25px !important;
     }
 
     .bb-eye-logo {
@@ -59,7 +149,7 @@
       color: #00d8ff !important;
       font-style: italic !important;
       font-size: 0.88rem !important;
-      margin-bottom: 20px !important;
+      margin-bottom: 18px !important;
     }
 
     .return-btn {
@@ -74,7 +164,7 @@
       font-weight: bold !important;
       letter-spacing: 1px !important;
       transition: all 0.25s ease !important;
-      margin-bottom: 25px !important;
+      margin-bottom: 15px !important;
     }
 
     .return-btn:hover {
@@ -83,6 +173,90 @@
       box-shadow: 0 0 16px rgba(255, 0, 51, 0.9) !important;
     }
 
+    /* --- TRADER TOOLBAR --- */
+    .bb-toolbar {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin-bottom: 12px !important;
+    }
+
+    #bb-search {
+      flex: 1 !important;
+      min-width: 240px !important;
+      background: #080204 !important;
+      border: 1px solid #ff0033 !important;
+      color: #ffffff !important;
+      padding: 8px 12px !important;
+      border-radius: 4px !important;
+      font-family: monospace !important;
+      font-size: 0.82rem !important;
+      outline: none !important;
+    }
+
+    #bb-search:focus {
+      border-color: #00d8ff !important;
+      box-shadow: 0 0 10px rgba(0, 216, 255, 0.35) !important;
+    }
+
+    .bb-filters {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+
+    .bb-filter-btn, .bb-view-btn {
+      background: rgba(255, 0, 51, 0.08) !important;
+      border: 1px solid rgba(255, 0, 51, 0.45) !important;
+      color: #dddddd !important;
+      padding: 6px 11px !important;
+      border-radius: 4px !important;
+      font-family: monospace !important;
+      font-size: 0.75rem !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .bb-filter-btn:hover,
+    .bb-filter-btn.active {
+      background: #ff0033 !important;
+      border-color: #ff0033 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(255, 0, 51, 0.6) !important;
+    }
+
+    .bb-view-btn {
+      border-color: #00d8ff !important;
+      color: #00d8ff !important;
+      background: rgba(0, 216, 255, 0.08) !important;
+    }
+
+    .bb-view-btn:hover {
+      background: #00d8ff !important;
+      color: #040102 !important;
+      font-weight: bold !important;
+    }
+
+    .bb-meta-bar {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      margin-bottom: 10px !important;
+      font-size: 0.75rem !important;
+    }
+
+    .bb-hint {
+      color: #888888 !important;
+      font-style: italic !important;
+    }
+
+    #bb-count {
+      color: #00d8ff !important;
+    }
+
+    /* --- TABLE & COMPACT CLAMPING --- */
     .bb-table-card {
       background: #080204 !important;
       border: 1px solid #ff0033 !important;
@@ -110,32 +284,201 @@
       white-space: nowrap !important;
     }
 
+    tbody tr {
+      cursor: pointer !important;
+      transition: background 0.15s ease !important;
+    }
+
     td {
       border-bottom: 1px solid rgba(255, 0, 51, 0.18) !important;
       padding: 12px 10px !important;
       color: #dddddd !important;
-      line-height: 1.4 !important;
+      line-height: 1.45 !important;
       vertical-align: top !important;
     }
 
-    tr:hover td {
-      background: rgba(255, 0, 51, 0.08) !important;
+    tbody tr:hover td {
+      background: rgba(255, 0, 51, 0.1) !important;
       color: #ffffff !important;
+    }
+
+    /* Compact mode text clamp so tall cast lists don't stretch the table */
+    .bb-cell-inner {
+      display: block !important;
+    }
+
+    table.compact-mode .bb-cell-inner {
+      display: -webkit-box !important;
+      -webkit-line-clamp: 3 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      max-width: 340px !important;
+    }
+
+    /* Search Highlighting */
+    mark.bb-hl {
+      background: rgba(0, 216, 255, 0.28) !important;
+      color: #00d8ff !important;
+      border-bottom: 1px solid #00d8ff !important;
+      padding: 0 2px !important;
+      border-radius: 2px !important;
+      font-weight: bold !important;
+    }
+
+    .bb-copy-btn {
+      display: inline-block !important;
+      margin-top: 6px !important;
+      background: rgba(0, 216, 255, 0.08) !important;
+      border: 1px solid #00d8ff !important;
+      color: #00d8ff !important;
+      padding: 2px 7px !important;
+      border-radius: 3px !important;
+      font-family: monospace !important;
+      font-size: 0.68rem !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .bb-copy-btn:hover {
+      background: #00d8ff !important;
+      color: #040102 !important;
+      font-weight: bold !important;
+    }
+
+    /* --- CASE FILE POP-UP MODAL --- */
+    #bb-modal-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(4, 1, 2, 0.88) !important;
+      backdrop-filter: blur(4px) !important;
+      display: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 9998 !important;
+      padding: 20px !important;
+    }
+
+    .bb-modal-card {
+      background: #080204 !important;
+      border: 1px solid #ff0033 !important;
+      border-bottom: 3px solid #00d8ff !important;
+      box-shadow: 0 0 40px rgba(255, 0, 51, 0.5) !important;
+      border-radius: 8px !important;
+      max-width: 680px !important;
+      width: 100% !important;
+      max-height: 85vh !important;
+      overflow-y: auto !important;
+      padding: 24px !important;
+      position: relative !important;
+    }
+
+    .bb-modal-header {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      border-bottom: 1px solid rgba(255, 0, 51, 0.35) !important;
+      padding-bottom: 12px !important;
+      margin-bottom: 16px !important;
+      gap: 12px !important;
+    }
+
+    .bb-modal-title {
+      color: #ff3344 !important;
+      font-family: 'Cinzel', serif !important;
+      font-size: 1.25rem !important;
+      margin: 0 !important;
+      text-shadow: 0 0 10px rgba(255, 0, 51, 0.6) !important;
+    }
+
+    .bb-modal-close {
+      background: transparent !important;
+      border: 1px solid #ff0033 !important;
+      color: #ff3344 !important;
+      padding: 4px 10px !important;
+      border-radius: 4px !important;
+      font-family: monospace !important;
+      cursor: pointer !important;
+    }
+
+    .bb-modal-close:hover {
+      background: #ff0033 !important;
+      color: #ffffff !important;
+    }
+
+    .bb-modal-field {
+      margin-bottom: 14px !important;
+    }
+
+    .bb-modal-label {
+      color: #00d8ff !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 4px !important;
+      display: block !important;
+    }
+
+    .bb-modal-value {
+      color: #eeeeee !important;
+      font-size: 0.85rem !important;
+      line-height: 1.55 !important;
+      white-space: pre-wrap !important;
+    }
+
+    .bb-modal-actions {
+      margin-top: 18px !important;
+      padding-top: 12px !important;
+      border-top: 1px solid rgba(255, 0, 51, 0.25) !important;
+      display: flex !important;
+      justify-content: flex-end !important;
     }
   </style>
 </head>
 <body>
 
-  <div class="bb-page-container">
+  <!-- PASSCODE GATE -->
+  <div id="bb-gate">
+    <div class="bb-gate-box">
+      <img src="art/B_cover_eye-removebackgrounds-ai.png" alt="Beyond Birthday Eye" class="bb-eye-logo">
+      <div class="bb-gate-title">BEYOND BIRTHDAY ARCHIVE</div>
+      <div class="bb-gate-sub">Restricted to verified Encora traders</div>
+      <input type="password" id="bb-passcode-input" placeholder="ENTER ACCESS CODE" onkeypress="if(event.key==='Enter') verifyPasscode()" />
+      <button class="bb-unlock-btn" onclick="verifyPasscode()">ACCESS ARCHIVE</button>
+      <div id="bb-gate-error">INVALID ACCESS CODE</div>
+    </div>
+  </div>
+
+  <!-- MAIN ARCHIVE CONTENT -->
+  <div class="bb-page-container" id="bb-archive" style="display: none;">
     <div class="bb-header">
       <img src="art/B_cover_eye-removebackgrounds-ai.png" alt="Beyond Birthday Eye" class="bb-eye-logo">
       <h1 class="bb-title">BEYOND BIRTHDAY ARCHIVE</h1>
-      <div class="bb-subtitle">"Records kept beyond Encora's database..." — Off-Encora Korean Masters</div>
+      <div class="bb-subtitle">"Records kept beyond Encora's database..." — Off-Encora Masters</div>
       <a href="index.html" class="return-btn">← RETURN TO MAIN TRADING COLLECTION</a>
     </div>
 
+    <!-- TRADER SEARCH, FILTERS & VIEW TOGGLE -->
+    <div class="bb-toolbar">
+      <input type="text" id="bb-search" onkeyup="renderTable()" placeholder="Search show, Kamen Rider, cast, date, or notes..." />
+      
+      <div class="bb-filters">
+        <button class="bb-filter-btn active" onclick="setFilter('ALL', this)">ALL</button>
+        <button class="bb-filter-btn" onclick="setFilter('KAMEN RIDER', this)">KAMEN RIDER</button>
+        <button class="bb-filter-btn" onclick="setFilter('PROSHOT', this)">PROSHOT</button>
+        <button class="bb-filter-btn" onclick="setFilter('AUDIO', this)">AUDIO</button>
+        <button class="bb-filter-btn" onclick="setFilter('JAPANESE', this)">JAPANESE</button>
+        <button class="bb-filter-btn" onclick="setFilter('KOREAN', this)">KOREAN</button>
+        <button class="bb-view-btn" id="bb-view-toggle" onclick="toggleCompactMode()">VIEW: COMPACT</button>
+      </div>
+    </div>
+
+    <div class="bb-meta-bar">
+      <span class="bb-hint">Click any row to open full Case File</span>
+      <span id="bb-count"></span>
+    </div>
+
     <div class="bb-table-card">
-      <table>
+      <table id="bb-table" class="compact-mode">
         <thead>
           <tr id="tableHeader"></tr>
         </thead>
@@ -146,7 +489,47 @@
     </div>
   </div>
 
+  <!-- CASE FILE POP-UP MODAL -->
+  <div id="bb-modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="bb-modal-card">
+      <div class="bb-modal-header">
+        <h2 class="bb-modal-title" id="bb-modal-title">CASE FILE</h2>
+        <button class="bb-modal-close" onclick="closeModal()">✕ CLOSE</button>
+      </div>
+      <div id="bb-modal-body"></div>
+      <div class="bb-modal-actions">
+        <button class="bb-copy-btn" id="bb-modal-copy" style="font-size: 0.8rem !important; padding: 6px 14px !important;">COPY FULL RECORD</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const ARCHIVE_PASSCODE = "rue";
+    let currentFilter = "ALL";
+    let isCompact = true;
+    let csvHeaders = [];
+    let csvRows = [];
+
+    if (sessionStorage.getItem("bb_unlocked") === "true") {
+      unlockArchive();
+    }
+
+    function verifyPasscode() {
+      const val = document.getElementById("bb-passcode-input").value.trim().toLowerCase();
+      if (val === ARCHIVE_PASSCODE.toLowerCase()) {
+        sessionStorage.setItem("bb_unlocked", "true");
+        unlockArchive();
+      } else {
+        document.getElementById("bb-gate-error").style.display = "block";
+      }
+    }
+
+    function unlockArchive() {
+      document.getElementById("bb-gate").style.display = "none";
+      document.getElementById("bb-archive").style.display = "block";
+      loadKoreanCSV();
+    }
+
     async function loadKoreanCSV() {
       try {
         const response = await fetch('korean.csv');
@@ -155,19 +538,17 @@
 
         if (lines.length < 2) return;
 
-        const headers = parseCSVLine(lines[0]);
-        document.getElementById('tableHeader').innerHTML = headers.map(h => `<th>${h.trim()}</th>`).join('');
+        csvHeaders = parseCSVLine(lines[0]).map(h => h.trim());
+        document.getElementById('tableHeader').innerHTML = csvHeaders.map(h => `<th>${escapeHTML(h)}</th>`).join('');
 
-        const tbody = document.getElementById('tableBody');
-        tbody.innerHTML = '';
-
+        csvRows = [];
         for (let i = 1; i < lines.length; i++) {
           if (!lines[i].trim()) continue;
-          const cols = parseCSVLine(lines[i]);
-          const tr = document.createElement('tr');
-          tr.innerHTML = cols.map(c => `<td>${c.trim()}</td>`).join('');
-          tbody.appendChild(tr);
+          const cols = parseCSVLine(lines[i]).map(c => c.trim());
+          csvRows.push(cols);
         }
+
+        renderTable();
       } catch (err) {
         console.error('CSV load error:', err);
         document.getElementById('tableBody').innerHTML = '<tr><td colspan="5">Failed to load korean.csv</td></tr>';
@@ -190,7 +571,111 @@
       return values;
     }
 
-    document.addEventListener('DOMContentLoaded', loadKoreanCSV);
+    function setFilter(category, btn) {
+      currentFilter = category;
+      document.querySelectorAll('.bb-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function toggleCompactMode() {
+      isCompact = !isCompact;
+      const table = document.getElementById('bb-table');
+      const btn = document.getElementById('bb-view-toggle');
+      if (isCompact) {
+        table.classList.add('compact-mode');
+        btn.innerText = 'VIEW: COMPACT';
+      } else {
+        table.classList.remove('compact-mode');
+        btn.innerText = 'VIEW: FULL';
+      }
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHTML(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safe.replace(regex, '<mark class="bb-hl">$1</mark>');
+    }
+
+    function renderTable() {
+      const query = document.getElementById('bb-search').value.trim();
+      const upperQuery = query.toUpperCase();
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      let visibleCount = 0;
+
+      csvRows.forEach((cols) => {
+        const fullRowText = cols.join(' ').toUpperCase();
+        const matchesSearch = !upperQuery || fullRowText.includes(upperQuery);
+        const matchesFilter = currentFilter === 'ALL' || fullRowText.includes(currentFilter);
+
+        if (!matchesSearch || !matchesFilter) return;
+        visibleCount++;
+
+        const tr = document.createElement('tr');
+        const copyString = cols.filter(Boolean).join(' | ');
+
+        tr.onclick = (e) => {
+          if (e.target.classList.contains('bb-copy-btn')) return;
+          openModal(cols, copyString);
+        };
+
+        tr.innerHTML = cols.map((cell, idx) => {
+          const highlighted = highlightText(cell, query);
+          if (idx === 0) {
+            return `<td><span class="bb-cell-inner">${highlighted}</span><button class="bb-copy-btn" onclick="copyRow(this, ${JSON.stringify(copyString).replace(/"/g, '&quot;')})">COPY</button></td>`;
+          }
+          return `<td><span class="bb-cell-inner">${highlighted}</span></td>`;
+        }).join('');
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('bb-count').innerText = `SHOWING ${visibleCount} OF ${csvRows.length} RECORDS`;
+    }
+
+    function openModal(cols, copyString) {
+      document.getElementById('bb-modal-title').innerText = cols[0] || 'ARCHIVE RECORD';
+      const body = document.getElementById('bb-modal-body');
+      
+      body.innerHTML = cols.map((val, idx) => {
+        if (!val) return '';
+        const label = csvHeaders[idx] || `Field ${idx + 1}`;
+        return `
+          <div class="bb-modal-field">
+            <span class="bb-modal-label">${escapeHTML(label)}</span>
+            <div class="bb-modal-value">${escapeHTML(val)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const copyBtn = document.getElementById('bb-modal-copy');
+      copyBtn.innerText = 'COPY FULL RECORD';
+      copyBtn.onclick = () => copyRow(copyBtn, copyString, 'COPY FULL RECORD');
+
+      document.getElementById('bb-modal-overlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('bb-modal-overlay').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function copyRow(btn, text, defaultLabel = 'COPY') {
+      navigator.clipboard.writeText(text);
+      btn.innerText = 'COPIED!';
+      setTimeout(() => btn.innerText = defaultLabel, 1400);
+    }
   </script>
 </body>
 </html>
