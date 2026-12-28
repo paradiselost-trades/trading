@@ -524,9 +524,9 @@
       }
     }
 
-    function unlockArchive() {
-      document.getElementById("bb-gate").style.display = "none";
-      document.getElementById("bb-archive").style.display = "block";
+        function unlockArchive() {
+      document.getElementById("bb-gate").style.setProperty("display", "none", "important");
+      document.getElementById("bb-archive").style.setProperty("display", "block", "important");
       loadKoreanCSV();
     }
 
