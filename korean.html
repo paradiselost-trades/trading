@@ -26,14 +26,14 @@
 
     /* --- PASSCODE GATE --- */
     #bb-gate {
-      position: fixed !important;
-      inset: 0 !important;
-      background: #040102 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      z-index: 9999 !important;
-      padding: 15px !important;
+      position: fixed;
+      inset: 0;
+      background: #040102;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 15px;
     }
 
     .bb-gate-box {
@@ -109,7 +109,7 @@
       color: #ff3344 !important;
       font-size: 0.75rem !important;
       margin-top: 12px !important;
-      display: none !important;
+      display: none;
     }
 
     /* --- PAGE LAYOUT --- */
@@ -302,7 +302,7 @@
       color: #ffffff !important;
     }
 
-    /* Compact mode text clamp so tall cast lists don't stretch the table */
+    /* Compact mode text clamp */
     .bb-cell-inner {
       display: block !important;
     }
@@ -347,15 +347,15 @@
 
     /* --- CASE FILE POP-UP MODAL --- */
     #bb-modal-overlay {
-      position: fixed !important;
-      inset: 0 !important;
-      background: rgba(4, 1, 2, 0.88) !important;
-      backdrop-filter: blur(4px) !important;
-      display: none !important;
-      align-items: center !important;
-      justify-content: center !important;
-      z-index: 9998 !important;
-      padding: 20px !important;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 1, 2, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 20px;
     }
 
     .bb-modal-card {
@@ -443,8 +443,8 @@
       <div class="bb-gate-title">BEYOND BIRTHDAY ARCHIVE</div>
       <div class="bb-gate-sub">Restricted to verified Encora traders</div>
       <input type="password" id="bb-passcode-input" placeholder="ENTER ACCESS CODE" onkeypress="if(event.key==='Enter') verifyPasscode()" />
-      <button class="bb-unlock-btn" onclick="verifyPasscode()">ACCESS ARCHIVE</button>
-      <div id="bb-gate-error">INVALID ACCESS CODE</div>
+      <button type="button" class="bb-unlock-btn" onclick="verifyPasscode()">ACCESS ARCHIVE</button>
+      <div id="bb-gate-error">INVALID CODE — READ THE RULES FIRST</div>
     </div>
   </div>
 
@@ -462,13 +462,13 @@
       <input type="text" id="bb-search" onkeyup="renderTable()" placeholder="Search show, Kamen Rider, cast, date, or notes..." />
       
       <div class="bb-filters">
-        <button class="bb-filter-btn active" onclick="setFilter('ALL', this)">ALL</button>
-        <button class="bb-filter-btn" onclick="setFilter('KAMEN RIDER', this)">KAMEN RIDER</button>
-        <button class="bb-filter-btn" onclick="setFilter('PROSHOT', this)">PROSHOT</button>
-        <button class="bb-filter-btn" onclick="setFilter('AUDIO', this)">AUDIO</button>
-        <button class="bb-filter-btn" onclick="setFilter('JAPANESE', this)">JAPANESE</button>
-        <button class="bb-filter-btn" onclick="setFilter('KOREAN', this)">KOREAN</button>
-        <button class="bb-view-btn" id="bb-view-toggle" onclick="toggleCompactMode()">VIEW: COMPACT</button>
+        <button type="button" class="bb-filter-btn active" onclick="setFilter('ALL', this)">ALL</button>
+        <button type="button" class="bb-filter-btn" onclick="setFilter('KAMEN RIDER', this)">KAMEN RIDER</button>
+        <button type="button" class="bb-filter-btn" onclick="setFilter('PROSHOT', this)">PROSHOT</button>
+        <button type="button" class="bb-filter-btn" onclick="setFilter('AUDIO', this)">AUDIO</button>
+        <button type="button" class="bb-filter-btn" onclick="setFilter('JAPANESE', this)">JAPANESE</button>
+        <button type="button" class="bb-filter-btn" onclick="setFilter('KOREAN', this)">KOREAN</button>
+        <button type="button" class="bb-view-btn" id="bb-view-toggle" onclick="toggleCompactMode()">VIEW: COMPACT</button>
       </div>
     </div>
 
@@ -494,11 +494,11 @@
     <div class="bb-modal-card">
       <div class="bb-modal-header">
         <h2 class="bb-modal-title" id="bb-modal-title">CASE FILE</h2>
-        <button class="bb-modal-close" onclick="closeModal()">✕ CLOSE</button>
+        <button type="button" class="bb-modal-close" onclick="closeModal()">✕ CLOSE</button>
       </div>
       <div id="bb-modal-body"></div>
       <div class="bb-modal-actions">
-        <button class="bb-copy-btn" id="bb-modal-copy" style="font-size: 0.8rem !important; padding: 6px 14px !important;">COPY FULL RECORD</button>
+        <button type="button" class="bb-copy-btn" id="bb-modal-copy" style="font-size: 0.8rem !important; padding: 6px 14px !important;">COPY FULL RECORD</button>
       </div>
     </div>
   </div>
@@ -524,8 +524,9 @@
       }
     }
 
-        function unlockArchive() {
-      document.getElementById("bb-gate").style.setProperty("display", "none", "important");
+    function unlockArchive() {
+      const gate = document.getElementById("bb-gate");
+      if (gate) gate.remove();
       document.getElementById("bb-archive").style.setProperty("display", "block", "important");
       loadKoreanCSV();
     }
@@ -630,7 +631,7 @@
         tr.innerHTML = cols.map((cell, idx) => {
           const highlighted = highlightText(cell, query);
           if (idx === 0) {
-            return `<td><span class="bb-cell-inner">${highlighted}</span><button class="bb-copy-btn" onclick="copyRow(this, ${JSON.stringify(copyString).replace(/"/g, '&quot;')})">COPY</button></td>`;
+            return `<td><span class="bb-cell-inner">${highlighted}</span><button type="button" class="bb-copy-btn" onclick="copyRow(this, ${JSON.stringify(copyString).replace(/"/g, '&quot;')})">COPY</button></td>`;
           }
           return `<td><span class="bb-cell-inner">${highlighted}</span></td>`;
         }).join('');
