@@ -345,151 +345,68 @@
       font-weight: bold !important;
     }
 
-    /* --- CASE FILE POP-UP MODAL (WIDE + NO OVERLAPPING) --- */
-    #bb-modal-overlay {
+    /* --- FULL-SCREEN CASE FILE POP-UP --- */
+    #casefile-screen {
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
-      background: rgba(4, 1, 2, 0.88) !important;
-      backdrop-filter: blur(4px) !important;
+      background: rgba(4, 1, 2, 0.94) !important;
+      z-index: 999999 !important;
       display: none;
-      align-items: center !important;
-      justify-content: center !important;
-      z-index: 99999 !important;
-      padding: 24px !important;
+      padding: 2vh 2vw !important;
       box-sizing: border-box !important;
     }
 
-    .bb-modal-card {
+    #casefile-box {
       position: relative !important;
+      width: 96vw !important;
+      height: 96vh !important;
       background: #080204 !important;
-      border: 1px solid #ff0033 !important;
-      border-bottom: 3px solid #00d8ff !important;
-      box-shadow: 0 0 40px rgba(255, 0, 51, 0.5) !important;
+      border: 2px solid #ff0033 !important;
+      border-bottom: 4px solid #00d8ff !important;
+      box-shadow: 0 0 50px rgba(255, 0, 51, 0.6) !important;
       border-radius: 8px !important;
-      width: 92vw !important;
-      max-width: 1050px !important;
-      max-height: 88vh !important;
+      padding: 28px 34px !important;
       overflow-y: auto !important;
-      padding: 28px 32px !important;
-      display: block !important;
-      text-align: left !important;
       box-sizing: border-box !important;
     }
 
-    /* STOP style.css FROM SETTING position:absolute ON CHILDREN */
-    .bb-modal-card * {
-      position: static !important;
-      top: auto !important;
-      left: auto !important;
-      right: auto !important;
-      bottom: auto !important;
-      transform: none !important;
-      float: none !important;
-      box-sizing: border-box !important;
-    }
-
-    .bb-modal-header {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: flex-start !important;
+    #casefile-table {
       width: 100% !important;
-      max-width: 100% !important;
-      border-bottom: 1px solid rgba(255, 0, 51, 0.35) !important;
-      padding-bottom: 14px !important;
-      margin-bottom: 18px !important;
-      gap: 16px !important;
+      border-collapse: collapse !important;
+      margin-top: 10px !important;
     }
 
-    .bb-modal-title {
-      color: #ff3344 !important;
-      font-family: 'Cinzel', serif !important;
-      font-size: 1.35rem !important;
-      line-height: 1.35 !important;
-      margin: 0 !important;
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      text-align: left !important;
-      text-shadow: 0 0 10px rgba(255, 0, 51, 0.6) !important;
-      word-break: break-word !important;
-    }
-
-    .bb-modal-close {
-      background: transparent !important;
-      border: 1px solid #ff0033 !important;
-      color: #ff3344 !important;
-      padding: 5px 12px !important;
-      border-radius: 4px !important;
-      font-family: monospace !important;
-      cursor: pointer !important;
-      width: auto !important;
-      white-space: nowrap !important;
-      flex: 0 0 auto !important;
-    }
-
-    .bb-modal-close:hover {
-      background: #ff0033 !important;
-      color: #ffffff !important;
-    }
-
-    #bb-modal-body {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-
-    .bb-modal-field {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100% !important;
-      margin: 0 0 16px 0 !important;
-      padding: 0 !important;
-      text-align: left !important;
-    }
-
-    .bb-modal-label {
+    #casefile-table th {
+      width: 220px !important;
+      background: rgba(255, 0, 51, 0.18) !important;
       color: #00d8ff !important;
-      font-size: 0.75rem !important;
-      letter-spacing: 1px !important;
-      text-transform: uppercase !important;
-      margin: 0 0 5px 0 !important;
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
+      border-bottom: 1px solid rgba(255, 0, 51, 0.3) !important;
+      padding: 16px 14px !important;
+      vertical-align: top !important;
       text-align: left !important;
-      white-space: normal !important;
+      font-size: 0.85rem !important;
     }
 
-    .bb-modal-value {
-      color: #eeeeee !important;
-      font-size: 0.88rem !important;
-      line-height: 1.6 !important;
+    #casefile-table td {
+      background: transparent !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid rgba(255, 0, 51, 0.3) !important;
+      padding: 16px 18px !important;
+      vertical-align: top !important;
+      text-align: left !important;
+      font-size: 0.95rem !important;
+      line-height: 1.65 !important;
       white-space: pre-wrap !important;
       word-break: break-word !important;
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      text-align: left !important;
-      margin: 0 !important;
     }
 
-    .bb-modal-actions {
-      margin-top: 20px !important;
-      padding-top: 14px !important;
-      border-top: 1px solid rgba(255, 0, 51, 0.25) !important;
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: flex-end !important;
-      width: 100% !important;
-      max-width: 100% !important;
+    #casefile-table tr:hover td {
+      background: rgba(255, 0, 51, 0.06) !important;
     }
   </style>
 </head>
@@ -548,17 +465,23 @@
     </div>
   </div>
 
-  <!-- CASE FILE POP-UP MODAL -->
-  <div id="bb-modal-overlay" onclick="if(event.target===this) closeModal()">
-    <div class="bb-modal-card">
-      <div class="bb-modal-header">
-        <h2 class="bb-modal-title" id="bb-modal-title">CASE FILE</h2>
-        <button type="button" class="bb-modal-close" onclick="closeModal()">✕ CLOSE</button>
-      </div>
-      <div id="bb-modal-body"></div>
-      <div class="bb-modal-actions">
-        <button type="button" class="bb-copy-btn" id="bb-modal-copy" style="font-size: 0.8rem !important; padding: 6px 14px !important; width: auto !important;">COPY FULL RECORD</button>
-      </div>
+  <!-- FULL-SCREEN CASE FILE POP-UP -->
+  <div id="casefile-screen" onclick="if(event.target===this) closeModal()">
+    <div id="casefile-box">
+      <table id="casefile-table">
+        <thead>
+          <tr>
+            <th colspan="2" style="background: rgba(255, 0, 51, 0.3) !important; padding: 18px !important;">
+              <span id="casefile-title" style="color: #ff3344 !important; font-family: 'Cinzel', serif !important; font-size: 1.45rem !important;">CASE FILE</span>
+              <span style="float: right !important;">
+                <button type="button" class="bb-copy-btn" id="casefile-copy" style="font-size: 0.85rem !important; padding: 6px 14px !important; margin-right: 10px !important;">COPY FULL RECORD</button>
+                <button type="button" class="bb-filter-btn active" onclick="closeModal()" style="font-size: 0.85rem !important; padding: 6px 14px !important;">✕ CLOSE</button>
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="casefile-body"></tbody>
+      </table>
     </div>
   </div>
 
@@ -702,29 +625,29 @@
     }
 
     function openModal(cols, copyString) {
-      document.getElementById('bb-modal-title').innerText = cols[0] || 'ARCHIVE RECORD';
-      const body = document.getElementById('bb-modal-body');
+      document.getElementById('casefile-title').innerText = cols[0] || 'ARCHIVE RECORD';
+      const body = document.getElementById('casefile-body');
       
       body.innerHTML = cols.map((val, idx) => {
         if (!val) return '';
         const label = csvHeaders[idx] || `Field ${idx + 1}`;
         return `
-          <div class="bb-modal-field">
-            <span class="bb-modal-label">${escapeHTML(label)}</span>
-            <div class="bb-modal-value">${escapeHTML(val)}</div>
-          </div>
+          <tr>
+            <th>${escapeHTML(label)}</th>
+            <td>${escapeHTML(val)}</td>
+          </tr>
         `;
       }).join('');
 
-      const copyBtn = document.getElementById('bb-modal-copy');
+      const copyBtn = document.getElementById('casefile-copy');
       copyBtn.innerText = 'COPY FULL RECORD';
       copyBtn.onclick = () => copyRow(copyBtn, copyString, 'COPY FULL RECORD');
 
-      document.getElementById('bb-modal-overlay').style.setProperty('display', 'flex', 'important');
+      document.getElementById('casefile-screen').style.setProperty('display', 'block', 'important');
     }
 
     function closeModal() {
-      document.getElementById('bb-modal-overlay').style.setProperty('display', 'none', 'important');
+      document.getElementById('casefile-screen').style.setProperty('display', 'none', 'important');
     }
 
     document.addEventListener('keydown', (e) => {
