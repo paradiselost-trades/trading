@@ -345,17 +345,22 @@
       font-weight: bold !important;
     }
 
-    /* --- CASE FILE POP-UP MODAL --- */
+    /* --- CASE FILE POP-UP MODAL (FIXED) --- */
     #bb-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 1, 2, 0.88);
-      backdrop-filter: blur(4px);
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background: rgba(4, 1, 2, 0.88) !important;
+      backdrop-filter: blur(4px) !important;
       display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9998;
-      padding: 20px;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 99999 !important;
+      padding: 20px !important;
+      box-sizing: border-box !important;
     }
 
     .bb-modal-card {
@@ -366,10 +371,13 @@
       border-radius: 8px !important;
       max-width: 680px !important;
       width: 100% !important;
+      min-height: 220px !important;
       max-height: 85vh !important;
       overflow-y: auto !important;
       padding: 24px !important;
       position: relative !important;
+      display: block !important;
+      box-sizing: border-box !important;
     }
 
     .bb-modal-header {
@@ -386,8 +394,10 @@
       color: #ff3344 !important;
       font-family: 'Cinzel', serif !important;
       font-size: 1.25rem !important;
+      line-height: 1.35 !important;
       margin: 0 !important;
       text-shadow: 0 0 10px rgba(255, 0, 51, 0.6) !important;
+      word-break: break-word !important;
     }
 
     .bb-modal-close {
@@ -398,6 +408,8 @@
       border-radius: 4px !important;
       font-family: monospace !important;
       cursor: pointer !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
     }
 
     .bb-modal-close:hover {
@@ -407,6 +419,7 @@
 
     .bb-modal-field {
       margin-bottom: 14px !important;
+      display: block !important;
     }
 
     .bb-modal-label {
@@ -423,6 +436,8 @@
       font-size: 0.85rem !important;
       line-height: 1.55 !important;
       white-space: pre-wrap !important;
+      word-break: break-word !important;
+      display: block !important;
     }
 
     .bb-modal-actions {
@@ -661,11 +676,11 @@
       copyBtn.innerText = 'COPY FULL RECORD';
       copyBtn.onclick = () => copyRow(copyBtn, copyString, 'COPY FULL RECORD');
 
-      document.getElementById('bb-modal-overlay').style.display = 'flex';
+      document.getElementById('bb-modal-overlay').style.setProperty('display', 'flex', 'important');
     }
 
     function closeModal() {
-      document.getElementById('bb-modal-overlay').style.display = 'none';
+      document.getElementById('bb-modal-overlay').style.setProperty('display', 'none', 'important');
     }
 
     document.addEventListener('keydown', (e) => {
