@@ -345,7 +345,7 @@
       font-weight: bold !important;
     }
 
-    /* --- CASE FILE POP-UP MODAL (WIDE + FULL-WIDTH FIELDS) --- */
+    /* --- CASE FILE POP-UP MODAL (WIDE + NO OVERLAPPING) --- */
     #bb-modal-overlay {
       position: fixed !important;
       top: 0 !important;
@@ -379,6 +379,18 @@
       box-sizing: border-box !important;
     }
 
+    /* STOP style.css FROM SETTING position:absolute ON CHILDREN */
+    .bb-modal-card * {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      float: none !important;
+      box-sizing: border-box !important;
+    }
+
     .bb-modal-header {
       display: flex !important;
       flex-direction: row !important;
@@ -390,7 +402,6 @@
       padding-bottom: 14px !important;
       margin-bottom: 18px !important;
       gap: 16px !important;
-      box-sizing: border-box !important;
     }
 
     .bb-modal-title {
@@ -432,7 +443,6 @@
       min-width: 100% !important;
       margin: 0 !important;
       padding: 0 !important;
-      box-sizing: border-box !important;
     }
 
     .bb-modal-field {
@@ -443,7 +453,6 @@
       margin: 0 0 16px 0 !important;
       padding: 0 !important;
       text-align: left !important;
-      box-sizing: border-box !important;
     }
 
     .bb-modal-label {
@@ -481,7 +490,6 @@
       justify-content: flex-end !important;
       width: 100% !important;
       max-width: 100% !important;
-      box-sizing: border-box !important;
     }
   </style>
 </head>
